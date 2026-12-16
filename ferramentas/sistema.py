@@ -48,6 +48,7 @@ PALAVRAS_SENHA = ["espada", "runa", "dragão", "taverna", "selo", "grifo", "masm
 ESTILO_IMAGEM = ("classic high fantasy RPG illustration, ink and watercolor, brazilian tabletop rpg book art, "
                  "heroic adventurers, warm torchlight, detailed medieval setting, no text, no letters")
 GENERO_DESENHO = "ilustração de livro de RPG de fantasia medieval (nanquim e aquarela)"
+TOM_IMAGEM = "cor"   # ilustrações na tela: "pb" (preto e branco), "sepia" (gravura antiga) ou "cor" (como vieram)
 
 # microfone (Whisper): termos do jogo para ele acertar a grafia
 VOCABULARIO = ("Mighty Blade, Mestre, Drakon, Tebryn, Arkânia, Dagothar, Londérien, Cassiopéia, Força, Agilidade, "
