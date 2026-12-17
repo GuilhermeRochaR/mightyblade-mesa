@@ -19,11 +19,11 @@ Funciona com a assinatura do Claude (pelo Claude Code) ou com uma chave da DeepS
 
 ## Instalar (Windows)
 
-1. Rode o **MightyBladeMesa-Instalador.exe** (gere com `py -3.12 instalador/compilar.py`).
-2. Se aparecer *"O Windows protegeu o computador"*, clique em **Mais informações → Executar assim mesmo**.
-3. Escolha se quer baixar agora os modelos de IA local (microfone e imagens offline) ou depois, pela engrenagem ⚙ da mesa.
+1. Baixe o **[MightyBladeMesa-Instalador.exe](https://github.com/GuilhermeRochaR/mightyblade-mesa/releases/download/instalador/MightyBladeMesa-Instalador.exe)**.
+2. Rode. Se aparecer *"O Windows protegeu o computador"*, clique em **Mais informações → Executar assim mesmo**.
+3. Os modelos de IA local já vêm marcados: o microfone (Whisper) e, se o PC tiver placa NVIDIA de 8 GB, as imagens offline (FLUX.2 klein, ~16 GB de download). O instalador confere a placa, o driver e o espaço em disco, baixa, configura e testa cada um. Se preferir, desmarque e baixe depois pela engrenagem ⚙ da mesa.
 4. No fim, entre na sua conta do Claude (ou use uma chave da DeepSeek nas configurações).
-5. Abra pelo atalho **Mighty Blade**.
+5. Abra pelo atalho **Mighty Blade**. A mesa se atualiza sozinha toda vez que é aberta.
 
 Os livros não vêm junto: indique o seu `livro.pdf` (o Guia Básico) na instalação e copie os suplementos para `regras/` como `livro-<nome>.pdf`.
 
