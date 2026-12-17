@@ -32,6 +32,15 @@ function barra(atual, max, classe) {
   return `<div class="barra ${classe}"><span style="width:${pct}%"></span></div>`;
 }
 
+/* arma: como se usa (o teste, o dano, FN e alcance) */
+function dicaArma(a, f) {
+  const atr = a["Atributo"] || "Força", forca = ((f.atributos || []).find(x => x.nome === "Força") || {}).valor;
+  const fn = parseInt(a["FN"], 10);
+  return [`Ataque: 2d6 + ${atr} contra a Defesa do alvo (a maior que ele puder usar: Bloqueio ou Esquiva). Acertou: dano ${a["Dano"] || "—"}${a["Tipo"] ? " " + a["Tipo"] : ""} (dano fixo, sem rolar). Dois 6 ou mais: dano em dobro.`,
+    !isNaN(fn) && `FN ${fn} (Força Necessária)${forca != null ? (+forca >= fn ? ": sua Força dá conta." : `: sua Força (${forca}) é menor, você ataca como Inapto (1d6).`) : "."}`,
+    a["Alcance"] && !/corpo/i.test(a["Alcance"]) && `Alcance ${a["Alcance"]}.`].filter(Boolean).join("\n");
+}
+
 function fichaHtml(f, cena) {
   const cab = Object.fromEntries(f.cabecalho);
   const pv = f.pv, pm = f.pm;
@@ -84,7 +93,7 @@ function fichaHtml(f, cena) {
 
     ${(f.ataques || []).length ? `<div class="bloco"><h3${D("Ataque")}>Ataques</h3>${f.ataques.map(a =>
       `<div class="arma" data-k="arma:${attr(a["Arma"] || "")}" data-v="${attr(Object.values(a).join("|"))}">
-        <div><b${D(a["Arma"] || "")}>${esc(a["Arma"] || "")}</b> <span class="suave">${esc(a["Atributo"] || "")}</span></div>
+        <div><b${D(a["Arma"] || "", dicaArma(a, f))}>${esc(a["Arma"] || "")}</b> <span class="suave">${esc(a["Atributo"] || "")}</span></div>
         <div class="suave">${[a["Dano"] && `dano <b class="dano">${esc(a["Dano"])}</b>${a["Tipo"] ? " " + esc(a["Tipo"]) : ""}`,
           a["FN"] && a["FN"] !== "—" && `FN ${esc(a["FN"])}`, a["Alcance"] && esc(a["Alcance"])].filter(Boolean).join(" · ")}</div></div>`).join("")}
       <div class="dica-frac"${D("Sucesso crítico")}>acerto crítico (dois 6) = dano em dobro</div></div>` : ""}
@@ -95,12 +104,12 @@ function fichaHtml(f, cena) {
         const nome = h["Habilidade"] || Object.values(h)[0] || "";
         const custo = [h["Tipo"], h["Dificuldade"] && h["Dificuldade"] !== "—" && `dif. ${h["Dificuldade"]}`,
           h["Mana"] && h["Mana"] !== "—" && `${h["Mana"]} PM`].filter(Boolean).join(" · ");
-        return `<div class="hab" data-k="h:${attr(nome)}" data-v="${attr(custo)}"${D(nome, h["Efeito"] || "")}>
+        return `<div class="hab" data-k="h:${attr(nome)}" data-v="${attr(custo)}"${L(nome, "", h["Efeito"] || "")}>
           <div><b>${esc(nome)}</b> <span class="suave">${esc(custo)}</span></div>
           ${h["Efeito"] ? `<div class="efeito zero">${esc(h["Efeito"])}</div>` : ""}</div>`;
       }).join("")}</div>` : ""}
 
-    ${Object.entries(f.extras || {}).map(([k, v]) => `<div class="bloco"><details><summary>${esc(k)}</summary><div class="txt">${esc(v)}</div></details></div>`).join("")}
+    ${Object.entries(f.extras || {}).map(([k, v]) => `<div class="bloco"><details><summary${D(k)}>${esc(k)}</summary><div class="txt">${esc(v)}</div></details></div>`).join("")}
   `;
 }
 
